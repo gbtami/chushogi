@@ -1,0 +1,634 @@
+[
+{
+"sfen": "12/12/12/12/12/6+O5/12/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6f6f",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/12/6+O5/12/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6f5e",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/6+O5/12/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6f7g",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/6+O5/12/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6f7d",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/6+O5/12/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6f4h",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/6+O5/12/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6f6g6f",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/6+O5/12/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6f5e6d",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/6+O5/12/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6f7g8h",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "3g3e",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "3g3f",
+"legal": false
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "6i4g",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "6i8g",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "6i7h",
+"legal": false
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "6i5h",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "6i5h6i",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "6i5h4g",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "3d2c",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "3d1b",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "3d2c1b",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "3d1b2c",
+"legal": false
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "10j10i",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "10j10h",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "10j10i10h",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "10j10h10i",
+"legal": false
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "9f10e",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "9f8e",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "9f9d",
+"legal": false
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "9f10e9d",
+"legal": false
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "9f8e9d",
+"legal": true
+},
+{
+"sfen": "3l8/11p/10p1/3n5+D2/2i1f7/3N5G2/9+H2/2t2P1i4/2p3+D5/2+H9/12/12 b",
+"switch": false,
+"played": [],
+"move": "9f9e9d",
+"legal": false
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "7c6c",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "7c6b6c",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "3e1d",
+"legal": false
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "3e2e1d",
+"legal": false
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "3i3h",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "3i3h3g",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "3i2h3h",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "7k8k",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "7k8j8k",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "7k8l8k",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "7k8k8j",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "7k8k8l",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "7k7j8k",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "11g11i",
+"legal": true
+},
+{
+"sfen": "11l/6l5/5Nn5/11n/9N2/12/1N10/9n2/1n7N2/4r7/4nN6/4r7 b",
+"switch": false,
+"played": [],
+"move": "11g11h11i",
+"legal": true
+},
+{
+"sfen": "11k/12/12/10bm/9N2/12/5n6/6N5/5r6/12/9K2/12 b",
+"switch": false,
+"played": [
+"6h7g"
+],
+"move": "2d3e",
+"legal": true
+},
+{
+"sfen": "11k/12/12/10bm/9N2/12/5n6/6N5/5r6/12/9K2/12 b",
+"switch": false,
+"played": [
+"6h7i6h"
+],
+"move": "2d3e",
+"legal": true
+},
+{
+"sfen": "11k/12/12/10bm/9N2/12/5n6/6N5/5r6/12/9K2/12 b",
+"switch": false,
+"played": [
+"6h5g6h"
+],
+"move": "2d3e",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/12/12/12/4+ho3n2/4N7/12/6B5 w",
+"switch": false,
+"played": [
+"8i8j8i"
+],
+"move": "6l3i",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/12/12/12/12/4+ho3n2/4N7/12/6B5 w",
+"switch": false,
+"played": [
+"8i8j"
+],
+"move": "6l3i",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/12/12/12/12/4+ho3n2/4N7/12/6B5 w",
+"switch": false,
+"played": [
+"7i8j+"
+],
+"move": "6l3i",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/12/12/12/12/4+ho3n2/4N7/12/6B5 w",
+"switch": false,
+"played": [
+"7i8j+"
+],
+"move": "6l8j",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/7g4/6n5/5N6/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "7g6f",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/7g4/6n5/5N6/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "7g6f5e",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/7g4/6n5/5N6/12/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "7g6f6e",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/4B2l4/4S7/5N6/7n4/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "7g5h",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/4B2l4/4S7/5N6/7n4/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "7g5e",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/4B2l4/4S7/5N6/7n4/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "8e5h",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/4B2l4/4S7/5N6/7n4/12/12/12/12 b",
+"switch": true,
+"played": [],
+"move": "5h7g",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/4B2l4/4S7/5N6/7n4/12/12/12/12 b",
+"switch": true,
+"played": [],
+"move": "5h5j",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/3n8/12/5N6/5P6/7b4/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "7g9e",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/3n8/12/5N6/5P6/7b4/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "7g5i",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/3n8/12/5N6/5P6/7b4/12/12/12 b",
+"switch": true,
+"played": [],
+"move": "9e7g",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/3n8/12/5N6/5P6/7b4/12/12/12 b",
+"switch": true,
+"played": [],
+"move": "9e10e",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/3n8/12/5N6/5P6/7b4/12/12/12 b",
+"switch": true,
+"played": [],
+"move": "5i7g",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/3n1H6/3sp7/5N6/5P6/1k5b4/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "7g9e",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/3n1H6/3sp7/5N6/5P6/1k5b4/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "7g8f9e",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/12/4N7/4p7/4n7/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "8f8g",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/4N7/4p7/4n7/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "8f8h",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/12/4N7/4p7/4n7/12/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "8f8g8h",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/6+o1r3/4gi6/6N5/7s4/8n3/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6g4i",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/6+o1r3/4gi6/6N5/7s4/8n3/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6g5h4i",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/6+o1r3/4gi6/6N5/7s4/8n3/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6g6e",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/6+o1r3/4gi6/6N5/7s4/8n3/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6g7f6e",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/6+o1r3/4gi6/6N5/7s4/8n3/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6g6f6e",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/6+o1r3/4gi6/6N5/7s4/8n3/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6g7f",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/6+o1r3/4gi6/6N5/7s4/8n3/12/12/12 b",
+"switch": false,
+"played": [],
+"move": "6g7f8f",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/4r7/12/12/5o3n1n/4N6P/12/6B5 w - 1",
+"switch": false,
+"played": [
+"8f8j"
+],
+"move": "6l8j",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/4r7/12/12/5o3n1n/4N6P/12/6B5 w - 1",
+"switch": false,
+"played": [
+"8f8j"
+],
+"move": "6l3i",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/12/4r7/12/12/5o3n1n/4N6P/12/6B5 w - 1",
+"switch": false,
+"played": [
+"7i8j+"
+],
+"move": "6l8j",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/4r7/12/12/5o3n1n/4N6P/12/6B5 w - 1",
+"switch": false,
+"played": [
+"7i8j+"
+],
+"move": "6l3i",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/12/4r7/12/12/5o3n1n/4N6P/12/6B5 w - 1",
+"switch": false,
+"played": [
+"7i8j"
+],
+"move": "6l8j",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/4r7/12/12/5o3n1n/4N6P/12/6B5 w - 1",
+"switch": false,
+"played": [
+"7i8j"
+],
+"move": "6l3i",
+"legal": false
+},
+{
+"sfen": "12/12/12/12/12/4r7/12/12/5o3n1n/4N6P/12/6B5 w - 1",
+"switch": false,
+"played": [
+"3i4i3i"
+],
+"move": "6l3i",
+"legal": true
+},
+{
+"sfen": "12/12/12/12/12/4r7/12/12/5o3n1n/4N6P/12/6B5 w - 1",
+"switch": false,
+"played": [
+"3i4i3i"
+],
+"move": "1j1i",
+"legal": true
+},
+{
+"sfen": "12/12/3l8/12/3b4+o3/6n5/4N7/6R5/7K4/12/12/12 b - 1",
+"switch": false,
+"played": [],
+"move": "8g6f",
+"legal": false
+}
+]

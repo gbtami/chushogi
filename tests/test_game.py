@@ -1,0 +1,150 @@
+import random
+import unittest
+
+from chushogi import (
+    JCSA,
+    LISHOGI,
+    Color,
+    Game,
+    IllegalMoveError,
+    Move,
+    Position,
+    Rules,
+    Termination,
+    san,
+    validate_fen,
+)
+
+# two lone-ish armies far apart; each side has a rook to shuffle
+QUIET = "10k1/2r9/12/12/12/12/12/12/12/12/9R2/1K10 w - 1"
+SHUFFLE = ["j2j3", "c11c10", "j3j2", "c10c11"]
+# Sente rook chases the Gote king, which can only step back and forth
+CHECKS = "k10r/12/12/12/12/12/12/12/12/12/6R5/K11 w - 1"
+CHECK_CYCLE = ["g2a2", "a12b12", "a2b2", "b12a12", "b2a2", "a12b12", "a2b2", "b12a12"]
+
+
+def play(game, moves):
+    for m in moves:
+        game.push(m)
+    return game
+
+
+class Repetition(unittest.TestCase):
+    def test_fourfold_is_a_draw(self):
+        g = play(Game(QUIET), SHUFFLE * 3)
+        self.assertEqual(g.outcome().termination, Termination.REPETITION)
+        self.assertIsNone(g.outcome().winner)
+        g.pop()
+        self.assertIsNone(g.outcome())
+
+    def test_perpetual_check_loses(self):
+        g = Game(CHECKS)
+        g.push("g2a2")
+        g.push("a12b12")
+        cycle = ["a2b2", "b12a12", "b2a2", "a12b12"]
+        for m in cycle * 4:
+            if g.is_game_over():
+                break
+            g.push(m)
+        self.assertEqual(g.outcome().termination, Termination.PERPETUAL)
+        self.assertEqual(g.outcome().winner, Color.GOTE)
+
+    def test_jcsa_checker_must_deviate(self):
+        g = Game(CHECKS, rules=JCSA)
+        g.push("g2a2")
+        g.push("a12b12")
+        cycle = ["a2b2", "b12a12", "b2a2", "a12b12"]
+        for m in cycle * 4:
+            if Move.parse(m) not in g.legal_moves():
+                break
+            g.push(m)
+        self.assertIsNone(g.outcome())
+        self.assertEqual(g.turn, Color.SENTE)  # the checker is the one stopped
+        self.assertGreater(len(g.legal_moves()), 0)
+
+    def test_jcsa_quiet_repetition_is_a_draw(self):
+        g = play(Game(QUIET, rules=JCSA), SHUFFLE * 3)
+        self.assertEqual(g.outcome().termination, Termination.REPETITION)
+
+    def test_strict_forbids_the_fourth_occurrence(self):
+        g = play(Game(QUIET, rules=Rules(repetition="strict")), (SHUFFLE * 3)[:-1])
+        self.assertFalse(g.is_check())
+        with self.assertRaises(IllegalMoveError):
+            g.push("c10c11")
+
+
+class RuleSwitches(unittest.TestCase):
+    def test_lance_on_last_rank(self):
+        fen = "11k/L11/12/12/12/12/12/12/12/12/12/K11 w - 1"
+        move = Move.parse("a11a12+")
+        self.assertIn(move, Position.from_fen(fen, LISHOGI).legal_moves())
+        self.assertNotIn(move, Position.from_fen(fen, JCSA).legal_moves())
+
+    def test_okazaki(self):
+        # g5 is where a lion has just fallen; the lion on b8 is unprotected
+        fen = "11k/12/12/12/1n5R4/12/12/6g5/12/12/12/K11 w g5 1"
+        move = Move.parse("h8b8")
+        self.assertNotIn(move, Position.from_fen(fen, LISHOGI).legal_moves())
+        self.assertIn(move, Position.from_fen(fen, JCSA).legal_moves())
+
+
+class Text(unittest.TestCase):
+    def test_move_round_trip(self):
+        for text in ("a1a2", "l12l11+", "g10f11g10", "j4j5j6"):
+            m = Move.parse(text)
+            self.assertEqual(m.uci(), text)
+            self.assertEqual(Move.parse(m.usi()), m)
+        for bad in ("", "a0a1", "m1a1", "a13a1", "a1a2a3+", "a1a2 "):
+            with self.assertRaises(ValueError):
+                Move.parse(bad)
+
+    def test_bad_fen(self):
+        for bad in (
+            "",
+            "12/12 w",
+            "13/12/12/12/12/12/12/12/12/12/12/12 w",
+            "11z/12/12/12/12/12/12/12/12/12/12/12 w",
+        ):
+            with self.assertRaises(ValueError):
+                Position.from_fen(bad)
+        self.assertFalse(validate_fen("12/12/12/12/12/12/12/12/12/12/12/K11 w"))
+
+    def test_notation(self):
+        self.assertEqual(san(Position.from_fen(), Move.parse("a4a5")), "P-12h")
+        fen = "11k/12/12/12/12/3pp7/3N8/12/12/12/12/K11 w - 1"
+        for move, result in (("d6d7d6", "Lnx!9f"), ("d6d7e7", "Lnx9fx8f"), ("d6c6d6", "Ln--")):
+            self.assertEqual(san(Position.from_fen(fen), Move.parse(move)), result)
+
+    def test_validate_custom_fen(self):
+        top = "1r9k/12/12/12/12/12/12/12/12/12/12/"
+        self.assertTrue(validate_fen(top + "+E10R w f9 12"))
+        for invalid in (
+            "KK10 w - 1",
+            "+E+E10 w - 1",
+            "K11 w - 0",
+            "K11 w - -3",
+            "K011 w - 1",
+            "K11 w - 10000",
+        ):
+            self.assertFalse(validate_fen(top + invalid))
+
+
+class RandomGames(unittest.TestCase):
+    def test_invariants(self):
+        rng = random.Random(1)
+        for _ in range(3):
+            g = Game()
+            fens = [g.fen()]
+            while not g.is_game_over() and len(fens) < 600:
+                g.push(rng.choice(g.legal_moves()))
+                self.assertEqual(Position.from_fen(g.fen()).fen(), g.fen())
+                self.assertEqual(Position.from_sfen(g.sfen()).fen(), g.fen())
+                fens.append(g.fen())
+            while len(fens) > 1:
+                g.pop()
+                fens.pop()
+                self.assertEqual(g.fen(), fens[-1])
+
+
+if __name__ == "__main__":
+    unittest.main()
