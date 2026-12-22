@@ -1,6 +1,6 @@
 # chushogi: Chu shogi rules for Python
 
-Pure Python 3.10+, no dependencies. Default rules follow lishogi's engine.
+Pure Python 3.14+, no dependencies. Default rules follow lishogi's engine.
 
 ```python
 from chushogi import Game, JCSA
@@ -64,12 +64,6 @@ Check these before advertising "official rules".
 in applications. `Move.uci()` and `Move.usi()` convert between the two move
 formats. Use `validate_fen()` for game starts and `Position.from_fen()` when
 reading an existing position, including after a royal capture.
-
-## Building a release
-
-Run `python -m unittest discover -s tests -t .` and `uv build` from the project
-root. Install the wheel in a clean environment and run the test suite against
-that installation before publishing the artifacts in `dist/`.
 
 ## Verification
 

@@ -5,9 +5,8 @@ e.g. ``e4e5``, ``g8g9+``, ``g5g6g7`` (two-leg lion move).
 USI (lishogi): files 12-1, ranks a-l from the top, e.g. ``8i8h``, ``6f5e6f``.
 """
 
-from __future__ import annotations
-
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
 _UCI_SQ = r"([a-l](?:1[0-2]|[1-9]))"
@@ -36,14 +35,14 @@ def parse_usi_square(s: str) -> int:
     return (11 - (ord(s[-1]) - ord("a"))) * 12 + 12 - int(s[:-1])
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True, weakref_slot=True)
 class Move:
     from_sq: int
     to_sq: int
     promotion: bool = False
     mid: int | None = None  # first leg of a lion / falcon / eagle double move
 
-    def _text(self, fmt) -> str:
+    def _text(self, fmt: Callable[[int], str]) -> str:
         mid = "" if self.mid is None else fmt(self.mid)
         dest = fmt(self.to_sq)
         return f"{fmt(self.from_sq)}{mid}{dest}{'+' if self.promotion else ''}"

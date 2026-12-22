@@ -154,7 +154,7 @@ _PHOENIX_JUMPS = [(2, 2), (2, -2), (-2, 2), (-2, -2)]
 _LION_AREA = [(dc, dr) for dc in range(-2, 3) for dr in range(-2, 3) if (dc, dr) != (0, 0)]
 
 # type -> (single steps and jumps, sliding directions)
-_MOVES: dict[PieceType, tuple[list, list]] = {
+_MOVES: dict[PieceType, tuple[list[tuple[int, int]], list[tuple[int, int]]]] = {
     PT.KING: (_d(_ALL), []),
     PT.PRINCE: (_d(_ALL), []),
     PT.GOLD: (_d(_GOLD), []),
@@ -212,12 +212,15 @@ class _Table:
 
     __slots__ = ("steps", "rays", "double", "reach")
 
-    def __init__(self, color: Color, pt: PieceType):
+    def __init__(self, color: Color, pt: PieceType) -> None:
         sign = 1 if color == Color.SENTE else -1
         step_off, slide_dirs = _MOVES[pt]
         step_off = [(dc, dr * sign) for dc, dr in step_off]
         slide_dirs = [(dc, dr * sign) for dc, dr in slide_dirs]
-        steps, rays, double, reach = [], [], [], []
+        steps: list[tuple[int, ...]] = []
+        rays: list[tuple[tuple[int, ...], ...]] = []
+        double: list[tuple[tuple[int, tuple[int, ...]], ...]] = []
+        reach: list[dict[int, tuple[int, ...]]] = []
         for sq in range(NSQUARES):
             c, r = sq % SIZE, sq // SIZE
 
@@ -227,12 +230,13 @@ class _Table:
             s = tuple(t for t in (at(*o) for o in step_off) if t is not None)
             rs = []
             for dc, dr in slide_dirs:
-                ray, k = [], 1
+                path: list[int] = []
+                k = 1
                 while (t := at(dc * k, dr * k)) is not None:
-                    ray.append(t)
+                    path.append(t)
                     k += 1
-                if ray:
-                    rs.append(tuple(ray))
+                if path:
+                    rs.append(tuple(path))
             # two-leg "lion moves": (first square, possible second squares)
             legs = []
             if pt in LIONS:
@@ -249,7 +253,7 @@ class _Table:
                     far = at(2 * dc, 2 * dr * sign)
                     legs.append((m, ((far,) if far is not None else ()) + (sq,)))
             # every square attacked from sq -> squares that must be empty
-            reach_map = {t: () for t in s}
+            reach_map: dict[int, tuple[int, ...]] = {t: () for t in s}
             for ray in rs:
                 for i, t in enumerate(ray):
                     reach_map[t] = ray[:i]

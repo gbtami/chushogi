@@ -1,10 +1,8 @@
 """A board position and move generation (everything that needs no game history,
 apart from the pending lion counter-strike restriction which is stored here)."""
 
-from __future__ import annotations
-
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 
 from .move import Move, parse_uci_square, parse_usi_square, uci_square, usi_square
 from .pieces import (
@@ -35,6 +33,8 @@ START_SFEN = f"{START_PLACEMENT} b - 1"
 _TOKEN_RE = re.compile(r"([1-9][0-9]*)|(\+?[A-Za-z])")
 _STEP_RE = re.compile(r"[1-9][0-9]*")
 
+type PositionKey = tuple[tuple[Piece | None, ...], Color, int | None]
+
 
 class Position:
     __slots__ = ("board", "turn", "lion_capture", "move_number", "rules")
@@ -46,7 +46,7 @@ class Position:
         lion_capture: int | None = None,
         move_number: int = 1,
         rules: Rules = LISHOGI,
-    ):
+    ) -> None:
         self.board = board
         self.turn = turn
         # square where a non-lion took a lion on the previous ply, else None
@@ -67,7 +67,9 @@ class Position:
         return cls._parse(sfen, rules, "b", "w", parse_usi_square)
 
     @classmethod
-    def _parse(cls, text, rules, sente, gote, square) -> Position:
+    def _parse(
+        cls, text: str, rules: Rules, sente: str, gote: str, square: Callable[[str], int]
+    ) -> Position:
         fields = text.split()
         if not 2 <= len(fields) <= 4:
             raise ValueError(f"expected 2 to 4 fields: {text!r}")
@@ -132,7 +134,7 @@ class Position:
         side = "b" if self.turn == Color.SENTE else "w"
         return f"{self.placement()} {side} {lion} {self.move_number}"
 
-    def key(self) -> tuple:
+    def key(self) -> PositionKey:
         """Identity of the position for repetition purposes."""
         return (self.board, self.turn, self.lion_capture)
 

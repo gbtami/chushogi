@@ -1,4 +1,4 @@
-"""Chu shogi rules in pure Python (no dependencies, Python 3.10+)."""
+"""Chu shogi rules in pure Python (no dependencies, Python 3.14+)."""
 
 from .game import Game, IllegalMoveError, Outcome, Termination
 from .move import Move, parse_uci_square, parse_usi_square, uci_square, usi_square

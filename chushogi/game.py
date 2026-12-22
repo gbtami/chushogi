@@ -1,13 +1,11 @@
 """A game with history: repetition, perpetual attack and every way of ending."""
 
-from __future__ import annotations
-
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
 
 from .move import Move
-from .pieces import LANCE_AND_PAWN, PAWNLIKE, ROYALS, Color, PieceType, distance
-from .position import Position
+from .pieces import LANCE_AND_PAWN, PAWNLIKE, ROYALS, Color, Piece, PieceType, distance
+from .position import Position, PositionKey
 from .rules import LISHOGI, Rules
 
 PT = PieceType
@@ -38,20 +36,22 @@ class IllegalMoveError(ValueError):
     pass
 
 
-@dataclass
+@dataclass(slots=True)
 class _Node:
     position: Position
-    key: tuple
+    key: PositionKey
     move: Move | None = None  # move that led here
     gave_check: bool = False
     attacking: bool = False
     passed: bool = False
     window: int = 0  # index of the oldest node that can still be repeated
     streak: tuple[int, int] = (0, 0)  # consecutive attacking moves per color
-    cache: dict = field(default_factory=dict)
+    cached_moves: dict[Move, None] | None = None
+    cached_outcome: Outcome | None = None
+    outcome_computed: bool = False
 
 
-def _dead(piece, sq: int) -> bool:
+def _dead(piece: Piece, sq: int) -> bool:
     """A pawn or lance on the last rank can never move again."""
     return piece.type in LANCE_AND_PAWN and sq // 12 == (11 if piece.color == Color.SENTE else 0)
 
@@ -63,7 +63,7 @@ class Game:
         *,
         sfen: str | None = None,
         rules: Rules = LISHOGI,
-    ):
+    ) -> None:
         if sfen is not None:
             pos = Position.from_sfen(sfen, rules)
         elif fen:
@@ -96,7 +96,7 @@ class Game:
         return self.position.is_check()
 
     # ------------------------------------------------------------ repetition
-    def _occurrences(self, key: tuple) -> list[int]:
+    def _occurrences(self, key: PositionKey) -> list[int]:
         nodes = self._nodes
         return [i for i in range(nodes[-1].window, len(nodes)) if nodes[i].key == key]
 
@@ -121,11 +121,11 @@ class Game:
         after = before.apply(move)
         mover = before.turn
         piece_after = after.board[move.to_sq]
-        irreversible = (
-            move.promotion
-            or piece_after.type in LANCE_AND_PAWN
-            or sum(p is not None for p in before.board) != sum(p is not None for p in after.board)
+        assert piece_after is not None
+        captures = (move.mid is not None and before.board[move.mid] is not None) or (
+            move.from_sq != move.to_sq and before.board[move.to_sq] is not None
         )
+        irreversible = move.promotion or piece_after.type in LANCE_AND_PAWN or captures
         gave_check = after.is_check()
         attacking = gave_check or after.attacks_enemy(move.to_sq)
         streak = list(parent.streak)
@@ -152,22 +152,22 @@ class Game:
         return self._obliged(cycle) == self.turn
 
     def _playable(self) -> dict[Move, None]:
-        cache = self._nodes[-1].cache
-        if "moves" not in cache:
-            moves = self.position.legal_moves()
+        node = self._nodes[-1]
+        if node.cached_moves is None:
+            moves = node.position.legal_moves()
             # a fourth occurrence needs at least eight earlier plies
-            if self.rules.repetition != "lishogi" and (
-                len(self._nodes) - self._nodes[-1].window >= 8
-            ):
+            if self.rules.repetition != "lishogi" and len(self._nodes) - node.window >= 8:
                 moves = [m for m in moves if not self._banned_by_repetition(m)]
-            cache["moves"] = dict.fromkeys(moves)
-        return cache["moves"]
+            node.cached_moves = dict.fromkeys(moves)
+        return node.cached_moves
 
     # --------------------------------------------------------------- the end
     def _bared(self, color: Color) -> bool:
         """Has ``color`` been reduced to a bare royal, losing the game?"""
         pos = self.position
-        ours, theirs, their_royal = [], [], False
+        ours: list[tuple[int, Piece]] = []
+        theirs: list[int] = []
+        their_royal = False
         for sq, p in enumerate(pos.board):
             if p is None:
                 continue
@@ -230,10 +230,11 @@ class Game:
         return None
 
     def outcome(self) -> Outcome | None:
-        cache = self._nodes[-1].cache
-        if "outcome" not in cache:
-            cache["outcome"] = self._compute_outcome()
-        return cache["outcome"]
+        node = self._nodes[-1]
+        if not node.outcome_computed:
+            node.cached_outcome = self._compute_outcome()
+            node.outcome_computed = True
+        return node.cached_outcome
 
     def is_game_over(self) -> bool:
         return self.outcome() is not None
