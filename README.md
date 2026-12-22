@@ -78,4 +78,6 @@ reading an existing position, including after a royal capture.
 * Repetition rules are covered only by this package's tests (shogiops does not
   track repetition).
 
-Speed: roughly 1 ms per ply (generate and apply) on the build machine.
+## Development
+
+All code in this project was produced with Claude and OpenAI Codex.
