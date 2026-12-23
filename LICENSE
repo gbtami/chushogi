@@ -1,10 +1,6 @@
 MIT License
 
-Rules behaviour and test data derive from scalashogi (lishogi's engine):
-
-Copyright (c) 2012-2014 Thibault Duplessis
-
-The MIT license
+Copyright (c) 2026 gbtami
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -23,3 +19,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+Rules behaviour and test data derive from scalashogi (lishogi's engine), which
+is distributed under the MIT License, with the same permission notice as above:
+
+Copyright (c) 2012-2014 Thibault Duplessis

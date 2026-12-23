@@ -102,6 +102,17 @@ class Game:
 
     def _obliged(self, cycle: list[_Node]) -> Color | None:
         """JCSA: which side has to deviate from this cycle (None = neither)."""
+        last = cycle[-1]
+        if last.passed:
+            i = len(self._nodes) - 1
+            if last is self._nodes[-1]:
+                i -= 1
+            if self._nodes[i].passed:
+                # The run can start before this position's first occurrence.
+                # A pass leaves existing threats in place, regardless of the piece used.
+                while self._nodes[i - 1].passed:
+                    i -= 1
+                return self._nodes[i].position.turn.other
         by_side = {
             c: [n for n in cycle if n.position.turn != c] for c in Color
         }  # n.position.turn is the side that did NOT make the move into n
@@ -111,8 +122,6 @@ class Game:
         attacking = [c for c in Color if any(n.attacking for n in by_side[c])]
         if len(attacking) == 1:
             return attacking[0]
-        if all(any(n.passed for n in by_side[c]) for c in Color):
-            return next(n.position.turn.other for n in cycle if n.passed)
         return None
 
     def _child(self, move: Move) -> _Node:
@@ -155,8 +164,8 @@ class Game:
         node = self._nodes[-1]
         if node.cached_moves is None:
             moves = node.position.legal_moves()
-            # a fourth occurrence needs at least eight earlier plies
-            if self.rules.repetition != "lishogi" and len(self._nodes) - node.window >= 8:
+            # with passes a cycle is two plies, so six earlier positions are enough
+            if self.rules.repetition != "lishogi" and len(self._nodes) - node.window >= 6:
                 moves = [m for m in moves if not self._banned_by_repetition(m)]
             node.cached_moves = dict.fromkeys(moves)
         return node.cached_moves

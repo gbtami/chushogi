@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chushogi"
-version = "1.0.0"
+version = "1.0.1"
 description = "Chu Shogi rules, move generation, and notation in pure Python"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -22,6 +22,10 @@ classifiers = [
 [dependency-groups]
 dev = ["pyrefly==1.5.3", "ruff==0.17.7"]
 release = ["twine>=6.2,<7"]
+
+[project.urls]
+Repository = "https://github.com/gbtami/chushogi"
+Issues = "https://github.com/gbtami/chushogi/issues"
 
 [tool.setuptools]
 packages = ["chushogi"]

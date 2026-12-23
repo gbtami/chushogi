@@ -51,9 +51,10 @@ agreement, touch-move. Handicap games work by passing their starting FEN.
 
 JCSA caveats: the preset follows the Renmei's rule pages
 (chushogi-renmei.com/kouza/rule.htm and rule_hosoku2004.htm) and Wikipedia's
-summary of its repetition rule. Two points are **my interpretation**: the
-counter-strike ban also binds a distant lion-takes-lion (inferred from their
-example 3), and adjacent lion captures stay exempt. The old "promoted gold"
+summary of its repetition rule. `counterstrike_binds_lions` has no effect in
+this preset: a lion may never take a protected distant lion anyway (tsukegui
+aside). It only matters if `counterstrike_only_protected` is False.
+The old "promoted gold"
 endgame rule is not separate; the bare-king rule covers its usual cases.
 Check these before advertising "official rules".
 
@@ -71,10 +72,18 @@ reading an existing position, including after a royal capture.
 
 * lishogi's own test data: 287 move-count positions and 86 lion-rule
   assertions, all passing.
-* Move-by-move comparison with shogiops 0.22.0 during development: about 14
-  million moves over random games and lion-heavy random positions, with no move
-  differences. One outcome differed: that release ignores bare-king when the
-  winner has both king and prince; lishogi's server does not, and nor do we.
+* Move-by-move comparison with shogiops 0.22.0: 9,762,150 moves in 112,148
+  positions, from random games and lion-heavy random positions, with no move
+  differences. One outcome differs: that release ignores bare-king when the
+  winner has both king and prince; lishogi's server and this package do not.
+  Run the comparison from a repository checkout with Node.js 22 or newer.
+
+  ```sh
+  npm ci --prefix tools/compare_shogiops
+  python tools/compare_shogiops/compare.py    # --quick for a smoke run
+  ```
+
+  The tool installs shogiops, which is GPL-3; it is not part of the package.
 * Repetition rules are covered only by this package's tests (shogiops does not
   track repetition).
 

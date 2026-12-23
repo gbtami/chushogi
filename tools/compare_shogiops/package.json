@@ -1,0 +1,8 @@
+{
+  "name": "compare-shogiops",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "shogiops": "0.22.0"
+  }
+}

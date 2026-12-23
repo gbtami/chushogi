@@ -79,6 +79,29 @@ class Repetition(unittest.TestCase):
         with self.assertRaises(IllegalMoveError):
             g.push("c10c11")
 
+    def test_mutual_passing_cannot_loop(self) -> None:
+        fen = "k11/12/6n5/12/12/12/12/12/12/5N6/12/11K w - 1"
+        for rules, last_allowed in ((JCSA, 6), (Rules(repetition="strict"), 5)):
+            with self.subTest(rules=rules.repetition):
+                g = play(Game(fen, rules=rules), (["f3f4f3", "g10g9g10"] * 3)[:last_allowed])
+                passes = [m for m in g.position.legal_moves() if g.position.is_pass(m)]
+                self.assertTrue(passes)
+                repeat = Move.parse(["f3f4f3", "g10g9g10"][last_allowed % 2])
+                self.assertIn(repeat, passes)
+                self.assertNotIn(repeat, g.legal_moves())
+
+    def test_jcsa_switching_passing_pieces_does_not_change_who_must_deviate(self) -> None:
+        fen = "k11/12/6nG4/12/12/12/2+Og8/12/12/5N6/12/11K w - 1"
+        # Sente first passes with the promoted kirin, which threatens a capture.
+        # On later turns Sente passes with the lion on f3, which has no target.
+        g = play(
+            Game(fen, rules=JCSA),
+            ["c6c7c6", "g10g9g10", "f3f4f3", "g10g9g10", "f3f4f3", "g10g9g10"],
+        )
+        self.assertIsNone(g.outcome())
+        self.assertIn(Move.parse("f3f4f3"), g.position.legal_moves())
+        self.assertFalse(any(g.position.is_pass(move) for move in g.legal_moves()))
+
 
 class RuleSwitches(unittest.TestCase):
     def test_lance_on_last_rank(self) -> None:
