@@ -78,7 +78,7 @@ LIONS = frozenset((PT.LION, PT.LION_PROMOTED))
 PAWNLIKE = frozenset((PT.PAWN, PT.GO_BETWEEN))
 LANCE_AND_PAWN = frozenset((PT.PAWN, PT.LANCE))  # can get stuck on the last rank
 
-# Western (TSA) abbreviations used in notation
+# Western abbreviations used in Lishogi notation
 _ABBREV = {
     "K": "K",
     "G": "G",
@@ -99,8 +99,8 @@ _ABBREV = {
     "V": "VM",
     "R": "R",
     "B": "B",
-    "H": "DH",
-    "D": "DK",
+    "H": "H",
+    "D": "D",
 }
 
 

@@ -1,4 +1,4 @@
-"""Western (TSA) notation: P-8h, Lnx7ix7j, Lnx!9d, +H-6c, Px7d=, Ln--."""
+"""Western notation: P-8h, Lnx7ix7j, Lnx!9d, +H-6c, Px7d=, --."""
 
 from __future__ import annotations
 
@@ -12,31 +12,28 @@ def san(position: Position, move: Move) -> str:
     piece = board[move.from_sq]
     if piece is None:
         raise ValueError(f"no piece for move {move}")
+    if position.is_pass(move):
+        return "--"
 
     def leg(sq: int) -> str:
         return ("x" if board[sq] is not None else "-") + usi_square(sq)
 
-    if position.is_pass(move):
-        text, key = "--", None
-    elif move.mid is None:
-        text, key = leg(move.to_sq), move.to_sq
+    if move.mid is None:
+        text = leg(move.to_sq)
     elif move.to_sq == move.from_sq:  # igui: capture without moving
-        text, key = "x!" + usi_square(move.mid), move.mid
+        text = "x!" + usi_square(move.mid)
     else:
-        second = leg(move.to_sq)
-        text, key = leg(move.mid) + second, move.to_sq
+        text = leg(move.mid) + leg(move.to_sq)
 
-    # add the origin square when another piece of the same kind could do it too
+    # Lishogi disambiguates using single-step moves to the final square.
     origin = ""
     for sq, other in enumerate(board):
-        if other is not piece or sq == move.from_sq:
-            continue
-        for m in position.moves_from(sq):
-            clash = position.is_pass(m) if key is None else key in (m.to_sq, m.mid)
-            if clash:
-                origin = usi_square(move.from_sq)
-                break
-        if origin:
+        if (
+            other is piece
+            and sq != move.from_sq
+            and move.to_sq in position._destinations(sq, piece)
+        ):
+            origin = usi_square(move.from_sq)
             break
 
     suffix = ""

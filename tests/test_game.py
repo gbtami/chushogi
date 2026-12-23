@@ -142,8 +142,32 @@ class Text(unittest.TestCase):
     def test_notation(self) -> None:
         self.assertEqual(san(Position.from_fen(), Move.parse("a4a5")), "P-12h")
         fen = "11k/12/12/12/12/3pp7/3N8/12/12/12/12/K11 w - 1"
-        for move, result in (("d6d7d6", "Lnx!9f"), ("d6d7e7", "Lnx9fx8f"), ("d6c6d6", "Ln--")):
+        for move, result in (("d6d7d6", "Lnx!9f"), ("d6d7e7", "Lnx9fx8f"), ("d6c6d6", "--")):
             self.assertEqual(san(Position.from_fen(fen), Move.parse(move)), result)
+
+    def test_dragon_notation_and_passes(self) -> None:
+        pos = Position.from_fen("11k/12/12/12/12/12/12/12/1D2H2+D2+H1/12/12/K11 w - 1")
+        for text, expected in (
+            ("b4b5", "D-11h"),
+            ("e4e5", "H-8h"),
+            ("h4h5", "+D-5h"),
+            ("k4k5", "+H-2h"),
+            ("h4i5h4", "--"),
+            ("k4k5k4", "--"),
+        ):
+            with self.subTest(move=text):
+                move = Move.parse(text)
+                self.assertIn(move, pos.legal_moves())
+                self.assertEqual(san(pos, move), expected)
+
+    def test_notation_disambiguates_by_final_square(self) -> None:
+        rooks = Position.from_fen("11k/12/12/12/12/12/2R1R7/12/12/12/12/K11 w - 1")
+        self.assertEqual(san(rooks, Move.parse("c6d6")), "R10g-9g")
+
+        eagles = Position.from_fen("11k/12/12/12/12/3p8/2+D1+D7/12/12/12/12/K11 w - 1")
+        move = Move.parse("c6d7c6")
+        self.assertIn(move, eagles.legal_moves())
+        self.assertEqual(san(eagles, move), "+Dx!9f")
 
     def test_validate_custom_fen(self) -> None:
         top = "1r9k/12/12/12/12/12/12/12/12/12/12/"

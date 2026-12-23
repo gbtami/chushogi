@@ -20,7 +20,9 @@ g.pop()
   moving (igui) is `g5g6g5`; a pass (jitto) is the same through an empty square.
 * FEN: `placement w|b lion-square|- movenumber`, **w = Sente**.
 * SFEN (lishogi): **b = Sente**.
-* `san()` gives Western notation: `P-8h`, `Lnx9fx8f`, `Lnx!9f`, `Ln--`, `Px7d=`.
+* `san()` uses Lishogi's Western engine notation, including `P-8h`, `D-11h`,
+  `H-8h`, `Lnx9fx8f`, `Lnx!9f`, `--` for a pass, and `Px7d=` when declining
+  promotion.
 
 ## What is implemented
 
