@@ -30,6 +30,39 @@ def play(game: Game, moves: Iterable[str]) -> Game:
     return game
 
 
+class GameCopy(unittest.TestCase):
+    def test_branches_can_rewind_and_continue_independently(self) -> None:
+        game = play(Game(QUIET, rules=JCSA), SHUFFLE[:2])
+        branch = game.copy()
+        self.assertEqual(branch.rules, JCSA)
+        # A replay would rebuild the position even though the FEN still matches.
+        self.assertIs(branch.position, game.position)
+        self.assertEqual(branch.fen(), game.fen())
+        self.assertEqual(branch.move_stack, game.move_stack)
+        self.assertEqual(branch.legal_moves(), game.legal_moves())
+
+        branch.pop()
+        branch.push("c11c9")
+        self.assertEqual([m.uci() for m in game.move_stack], SHUFFLE[:2])
+        game.push(SHUFFLE[2])
+        self.assertEqual([m.uci() for m in branch.move_stack], ["j2j3", "c11c9"])
+
+    def test_copy_preserves_repetition_history(self) -> None:
+        game = play(Game(QUIET), SHUFFLE * 2)
+        branch = game.copy()
+        play(branch, SHUFFLE)
+        outcome = branch.outcome()
+        assert outcome is not None
+        self.assertEqual(outcome.termination, Termination.REPETITION)
+        self.assertIsNone(game.outcome())
+
+        finished = branch.copy()
+        branch.pop()
+        self.assertIsNone(branch.outcome())
+        self.assertEqual(finished.outcome(), outcome)
+        self.assertEqual(finished.legal_moves(), [])
+
+
 class Repetition(unittest.TestCase):
     def test_fourfold_is_a_draw(self) -> None:
         g = play(Game(QUIET), SHUFFLE * 3)

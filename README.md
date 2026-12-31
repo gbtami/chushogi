@@ -10,8 +10,13 @@ g.legal_moves()  # [Move, ...], empty when the game is over
 g.push("a4a5")  # UCI style; lishogi USI ("12i12h") also accepted
 g.fen(), g.sfen()
 g.is_check(), g.outcome()  # Outcome(termination, winner) with .result, or None
+branch = g.copy()  # try moves or takebacks without changing g
 g.pop()
 ```
+
+`Game.copy()` preserves the full move history, including repetition and perpetual
+attack, without replaying it. Each game has its own move stack. They share existing
+positions, so treat `game.position` as read-only.
 
 ## Text formats
 
