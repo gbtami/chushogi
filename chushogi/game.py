@@ -73,6 +73,18 @@ class Game:
         self.rules = rules
         self._nodes = [_Node(pos, pos.key())]
 
+    def copy(self) -> Game:
+        """Branch from this game with its rules and history, without replaying moves.
+
+        The copy can push and pop independently, including moves made before the
+        copy. Both games share existing positions, which should be treated as read-only.
+        """
+        other = Game.__new__(Game)
+        other.rules = self.rules
+        # A node's cached moves and outcome depend only on its own history prefix.
+        other._nodes = self._nodes.copy()
+        return other
+
     # ------------------------------------------------------------- accessors
     @property
     def position(self) -> Position:
